@@ -1,0 +1,39 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 32px 24px 48px;
+  text-align: left;
+}
+
+.app__header {
+  margin-bottom: 32px;
+}
+
+.app__title {
+  margin: 0 0 8px;
+  font-size: 36px;
+  letter-spacing: -0.72px;
+}
+
+.app__subtitle {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text);
+  max-width: 52ch;
+}
+
+.app__main {
+  max-width: 560px;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .app {
+    padding: 24px 16px 40px;
+  }
+
+  .app__title {
+    font-size: 28px;
+  }
+}
