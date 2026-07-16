@@ -1,4 +1,3 @@
-Copy
 # CLAUDE.md
 
 ## Project Context
@@ -11,8 +10,10 @@ The project will use a modern frontend development workflow with AI-assisted cod
 
 - Runtime: Node.js LTS
 - Version control: Git and GitHub
-- AI development assistant: Cursor
-- Frontend framework: To be selected during the capstone phase
+- AI development assistant: Cursor (and IDE)
+- Frontend framework: React + Vite + TypeScript
+- Forms/validation: react-hook-form + zod
+- Testing: Vitest + React Testing Library
 
 ## Coding Conventions
 
@@ -30,6 +31,16 @@ Examples:
 - `chore: initialize repository`
 - `docs: add project README`
 - `docs: add AI assistant instructions`
+
+## Project Rules (learned — Week 2 AI drill)
+
+Rules below were found by comparing a vague one-line prompt against a precise, verified prompt for the same feature. Each one is testable against a diff, not a matter of taste.
+
+- Forms use react-hook-form + zod resolvers. Never useState-based validation or uncontrolled inputs.
+- Every form input has an associated <label htmlFor>. Validation errors carry role="alert" and aria-describedby pointing at the error text.
+- A passing test suite does not confirm a component is reachable. Run npm run dev and manually exercise the feature in the browser before committing — a component can be fully unit-tested and still never be mounted in App.tsx.
+- Any import added to eslint.config.js (or other config files) must have a matching entry in package.json. Verify with a real npm install + npx eslint . before committing, not just "it compiled."
+- Buttons with different purposes (e.g. Save vs. Reset) get independently reasoned disabled conditions. Don't gate two different actions on the same state flag without checking each one separately.
 
 ## AI Assistant Guidelines
 
